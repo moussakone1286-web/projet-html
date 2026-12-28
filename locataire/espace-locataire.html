@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consultez les informations de votre location et signalez un problème.">
+  <title>Mon espace locataire — IMMO_IVOIRE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #29323d;
+      background: #fcf8f4;
+      font-family: Arial, sans-serif;
+    }
+    .sticky-header { position: sticky; top: 0; z-index: 1000; }
+    .header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px max(6vw, 24px);
+      border-bottom: 1px solid #e8ddd3;
+      background: #fff;
+    }
+    .main-header {
+      min-height: 78px;
+      display: flex;
+      align-items: stretch;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px max(6vw, 24px);
+      background: #fff;
+      border-bottom: 1px solid #e8ddd3;
+    }
+    .main-header > .brand { align-self: flex-start; }
+    .welcome-marquee {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font-size: .88rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .brand {
+      color: #7a3d1c;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .main-nav { display: flex; width: 100%; flex-wrap: wrap; gap: 8px; }
+    .main-nav a {
+      padding: 9px 14px;
+      color: #685d56;
+      border-radius: 6px;
+      font-size: .92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .main-nav a:hover, .main-nav a[aria-current="page"] {
+      color: #fff;
+      background: #c45300;
+    }
+    .header a:last-child { color: #c45300; font-size: .92rem; font-weight: 700; }
+    main { width: min(1000px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow {
+      color: #c45300;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0;
+      color: #63351f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+    }
+    .intro { color: #766b64; line-height: 1.6; }
+    .notice {
+      margin: 22px 0 28px;
+      padding: 13px 16px;
+      border-left: 3px solid #c9a45c;
+      background: #f8efe7;
+      color: #685d56;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+    .section-title { margin: 34px 0 16px; color: #63351f; font-size: 1.25rem; }
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .detail-card, .report-card {
+      padding: 22px;
+      border: 1px solid #e8ddd3;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(36, 51, 44, .05);
+    }
+    .detail-label { margin: 0 0 9px; color: #766b64; font-size: .9rem; }
+    .detail-value { margin: 0; color: #7a3d1c; font-size: 1.35rem; font-weight: 750; }
+    .detail-value.paid { color: #276449; }
+    .detail-value.warning { color: #a64b37; }
+    .detail-note { margin: 8px 0 0; color: #766b64; font-size: .85rem; }
+    .payment-history {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .payment-history li {
+      padding-top: 11px;
+      border-top: 1px solid #f1e7de;
+      color: #685d56;
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+    .payment-history strong { display: block; margin-bottom: 3px; color: #29323d; }
+    .payment-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .payment-actions a {
+      flex: 1 1 190px;
+      display: grid;
+      min-height: 46px;
+      place-items: center;
+      padding: 11px 18px;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .payment-actions a:hover { background: #9e4000; }
+    .payment-actions .upcoming-payment {
+      border: 1px solid #c45300;
+      color: #c45300;
+      background: #fff;
+    }
+    .payment-actions .upcoming-payment:hover { background: #f8efe7; }
+    .payment-note { margin: 12px 0 0; color: #766b64; font-size: .85rem; line-height: 1.5; }
+    .report-card { max-width: 700px; }
+    label { display: block; margin-bottom: 8px; font-size: .92rem; font-weight: 700; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid #d8c6b8;
+      border-radius: 6px;
+      color: #29323d;
+      background: #fff;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 3px solid #c9a45c;
+      outline-offset: 3px;
+    }
+    button {
+      min-height: 46px;
+      margin-top: 14px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #9e4000; }
+    .form-note { margin: 12px 0 0; color: #766b64; font-size: .85rem; line-height: 1.5; }
+    @media (max-width: 520px) {
+      .header { padding: 14px; }
+      main { width: calc(100% - 28px); padding-top: 34px; }
+      .detail-card, .report-card { padding: 18px; }
+    }
+    @media (max-width: 560px) {
+      .main-header { align-items: flex-start; flex-direction: column; gap: 8px; padding: 14px; }
+      .welcome-marquee { width: 100%; max-width: none; }
+      .main-nav a { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-header">
+    <header class="main-header">
+    <a class="brand" href="IMMO_IVOIRE.html">IMMO_IVOIRE</a>
+      <marquee class="welcome-marquee">Bienvenue chez IMMO_IVOIRE — Votre espace dédié aux projets immobiliers en Côte d’Ivoire.</marquee>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="../appartement/appart.html" aria-current="page">Accueil</a>
+      <a href="../locataire/se-connecter.html">Locataire</a>
+      <a href="../proprietaire/se-connecter.html">Propriétaires</a>
+    </nav>
+  </header>
+
+  <header class="header">
+    <a class="brand" href="../principal/acceuil/appartement/appart.html">IMMO_IVOIRE</a>
+    <a href="se-connecter.html">Se déconnecter</a>
+  </header>
+  </div>
+  <main>
+    <span class="eyebrow">Espace personnel</span>
+    <h1>Mon espace locataire</h1>
+    <p class="intro">Retrouvez ici les principales informations de votre location.</p>
+    <div class="notice">Exemple de présentation : les informations ci-dessous sont fictives et doivent être remplacées par les détails de votre contrat.</div>
+
+    <section aria-labelledby="rental-title">
+      <h2 class="section-title" id="rental-title">Informations de la location</h2>
+      <div class="details">
+        <article class="detail-card">
+          <p class="detail-label">Loyer mensuel</p>
+          <p class="detail-value">250 000 FCFA</p>
+          <p class="detail-note">À régler chaque mois</p>
+        </article>
+        <article class="detail-card">
+          <p class="detail-label">Date de paiement</p>
+          <p class="detail-value">Le 5 du mois</p>
+          <p class="detail-note">Échéance mensuelle</p>
+        </article>
+        <article class="detail-card">
+          <p class="detail-label">Date d’entrée</p>
+          <p class="detail-value">1 juin 2026</p>
+          <p class="detail-note">Date de début du bail</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="payments-title">
+      <h2 class="section-title" id="payments-title">Suivi des paiements</h2>
+      <div class="details">
+        <article class="detail-card">
+          <p class="detail-label">Mois payés</p>
+          <p class="detail-value paid">3 mois</p>
+          <p class="detail-note">Total réglé depuis le début du bail</p>
+          <ul class="payment-history" aria-label="Détail des mois payés">
+            <li><strong>Juin 2026</strong>Échéance : 5 juin · Payé le : 4 juin 2026</li>
+            <li><strong>Juillet 2026</strong>Échéance : 5 juillet · Payé le : 5 juillet 2026</li>
+            <li><strong>Août 2026</strong>Échéance : 5 août · Payé le : 3 août 2026</li>
+          </ul>
+        </article>
+        <article class="detail-card">
+          <p class="detail-label">Mois non payés</p>
+          <p class="detail-value warning">1 mois</p>
+          <p class="detail-note">Paiement restant à régulariser</p>
+          <ul class="payment-history" aria-label="Détail du mois non payé">
+            <li><strong>Octobre 2026</strong>Échéance : 5 octobre · Date de paiement : non payé</li>
+          </ul>
+        </article>
+        <article class="detail-card">
+          <p class="detail-label">Retards de paiement</p>
+          <p class="detail-value warning">1 retard</p>
+          <p class="detail-note">Retard de 5 jours</p>
+          <ul class="payment-history" aria-label="Détail du paiement en retard">
+            <li><strong>Septembre 2026</strong>Échéance : 5 septembre · Payé le : 10 septembre 2026</li>
+          </ul>
+        </article>
+      </div>
+      <div class="payment-actions" aria-label="Options de paiement">
+        <a href="paiement.html" aria-label="Payer le retard de paiement">Payer le retard</a>
+        <a href="paiement.html" aria-label="Payer le mois actuel">Payer le mois actuel</a>
+        <a href="paiement.html" aria-label="Payer un mois à venir">Payer à venir</a>
+      </div>
+      <p class="payment-note">Les paiements en ligne sont une maquette et ne sont pas encore connectés à un service de paiement.</p>
+    </section>
+
+    <section aria-labelledby="report-title">
+      <h2 class="section-title" id="report-title">Signaler un problème</h2>
+      <div class="report-card">
+        <form>
+          <label for="problem">Décrivez le problème rencontré</label>
+          <textarea id="problem" name="problem" placeholder="Indiquez le problème et le logement concerné…"></textarea>
+          <button type="submit">Envoyer le signalement</button>
+          <p class="form-note">Ce formulaire est une maquette : l’envoi sera effectif après connexion à un service de traitement.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

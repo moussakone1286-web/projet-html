@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="magasin.css">
+</head>
+<body>
+    <body>
+  <div class="sticky-header">
+  <header class="main-header">
+    <a class="brand" href="IMMO_IVOIRE.html">IMMO_IVOIRE</a>
+    <marquee class="welcome-marquee">Bienvenue chez IMMO_IVOIRE — Votre espace dédié aux projets immobiliers en Côte d’Ivoire.</marquee>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="../appartement/appart.html" aria-current="page">Accueil</a>
+      <a href="../locataire/se-connecter.html">Locataire</a>
+      <a href="../proprietaire/se-connecter.html">Propriétaires</a>
+    </nav>
+  </header>
+
+  <header class="category-header">
+    <nav class="category-nav wrap" aria-label="Catégories de biens">
+      <div class="category-links">
+        <a href="../appartement/appart.html">Appartement</a>
+        <a href="magasin.html" aria-current="page">Magasin</a>
+        <a href="../entrepot/entrepot.html">Entrepôt</a>
+      </div>
+    </nav>
+  </header>
+  </div>
+      <section class="intro" aria-labelledby="page-title">
+      <span class="eyebrow">Location en Côte d’Ivoire</span>
+      <h3 id="page-title">Trouvez votre Magasin</h3>
+      <p>Parcourez notre sélection de Magasin et choisissez celui qui correspond à votre projet.</p>
+      <div class="notice">Annonces de démonstration : les prix et disponibilités sont à confirmer auprès de l’agence.</div>
+    </section>
+
+  <style>
+    .empty-shops {
+      width: min(1120px, calc(100% - 40px));
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+      margin: 0 auto 64px;
+    }
+    .empty-shop {
+      overflow: hidden;
+      border: 1px solid #e8ddd3;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(36, 51, 44, .06);
+    }
+    .empty-shop img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+    }
+    .empty-shop-info { padding: 20px; }
+    .empty-shop-info h2 { margin: 0 0 8px; color: #63351f; font-size: 1.2rem; }
+    .empty-shop-location { margin: 0; color: #766b64; }
+    .empty-shop-price { margin: 16px 0; color: #7a3d1c; font-size: 1.2rem; font-weight: 750; }
+    .empty-shop-price span { color: #766b64; font-size: .85rem; font-weight: 400; }
+    .empty-shop-button {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .empty-shop-button:hover { background: #9e4000; }
+    @media (max-width: 520px) {
+      .empty-shops { width: calc(100% - 28px); }
+    }
+  </style>
+  <section class="empty-shops" aria-label="Locaux commerciaux vides à louer">
+    <article class="empty-shop">
+      <img src="images/magasin-vide-01.svg" alt="Façade d’un magasin vide, sans marchandises ni mobilier" loading="lazy">
+      <div class="empty-shop-info">
+        <h2>Local commercial vide</h2>
+        <p class="empty-shop-location">Marché d’Adjamé, Abidjan</p>
+        <p class="empty-shop-price">250 000 FCFA <span>/ mois</span></p>
+        <a class="empty-shop-button" href="../locataire/se-connecter.html">Louer</a>
+      </div>
+    </article>
+    <article class="empty-shop">
+      <img src="images/magasin-vide-02.svg" alt="Intérieur de magasin vide, sans articles ni étagères" loading="lazy">
+      <div class="empty-shop-info">
+        <h2>Boutique vide à louer</h2>
+        <p class="empty-shop-location">Rue du Commerce, Treichville</p>
+        <p class="empty-shop-price">180 000 FCFA <span>/ mois</span></p>
+        <a class="empty-shop-button" href="../locataire/se-connecter.html">Louer</a>
+      </div>
+    </article>
+    <article class="empty-shop">
+      <img src="images/magasin-vide-03.svg" alt="Vitrine et espace commercial vides, sans produits" loading="lazy">
+      <div class="empty-shop-info">
+        <h2>Magasin vide avec vitrine</h2>
+        <p class="empty-shop-location">Zone 4, Marcory, Abidjan</p>
+        <p class="empty-shop-price">350 000 FCFA <span>/ mois</span></p>
+        <a class="empty-shop-button" href="../locataire/se-connecter.html">Louer</a>
+      </div>
+    </article>
+  </section>
+
+</body>
+</html>

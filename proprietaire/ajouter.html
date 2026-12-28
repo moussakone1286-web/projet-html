@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ajoutez un bien immobilier à votre espace propriétaire IMMO_IVOIRE.">
+  <title>Ajouter un bien — IMMO_IVOIRE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #29323d;
+      background: #fcf8f4;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px max(6vw, 24px);
+      border-bottom: 1px solid #e8ddd3;
+      background: #fff;
+    }
+    .brand {
+      color: #7a3d1c;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .header a:last-child { color: #c45300; font-size: .92rem; font-weight: 700; }
+    main { width: min(900px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow {
+      color: #c45300;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0;
+      color: #63351f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+    }
+    .intro { margin: 0 0 24px; color: #766b64; line-height: 1.6; }
+    .form-card {
+      padding: 28px;
+      border: 1px solid #e8ddd3;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(36, 51, 44, .05);
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 7px; font-size: .9rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 12px;
+      border: 1px solid #d8c6b8;
+      border-radius: 6px;
+      color: #29323d;
+      background: #fff;
+      font: inherit;
+    }
+    textarea { min-height: 130px; line-height: 1.5; resize: vertical; }
+    input[type="file"] { padding: 9px; }
+    .hint { margin: 7px 0 0; color: #766b64; font-size: .82rem; line-height: 1.5; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible,
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #c9a45c;
+      outline-offset: 2px;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    button {
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #9e4000; }
+    .cancel {
+      display: inline-grid;
+      min-height: 46px;
+      place-items: center;
+      padding: 11px 18px;
+      border: 1px solid #c45300;
+      border-radius: 6px;
+      color: #c45300;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .cancel:hover { background: #f8efe7; }
+    .form-note { margin: 18px 0 0; color: #766b64; font-size: .85rem; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .header { padding: 14px; }
+      main { width: calc(100% - 28px); padding-top: 34px; }
+      .form-card { padding: 20px; }
+      .fields { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../principal/acceuil/appartement/appart.html">IMMO_IVOIRE</a>
+    <a href="espace-proprietaire.html">Retour à mon espace</a>
+  </header>
+  <main>
+    <span class="eyebrow">Espace propriétaire</span>
+    <h1>Renseignements du bien</h1>
+    <p class="intro">Renseignez les informations principales de votre bien pour préparer sa mise en location.</p>
+
+    <section class="form-card" aria-label="Formulaire d’ajout de bien">
+      <form>
+        <div class="fields">
+          <div class="field">
+            <label for="property-type">Type de bien</label>
+            <select id="property-type" name="property-type">
+              <option value="">Choisir un type</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="magasin">Magasin</option>
+              <option value="entrepot">Entrepôt</option>
+              <option value="terrain">Terrain</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="title">Nom ou titre du bien</label>
+            <input id="title" name="title" type="text" placeholder="Ex. Appartement lumineux">
+          </div>
+          <div class="field">
+            <label for="city">Ville</label>
+            <input id="city" name="city" type="text" placeholder="Ex. Abidjan">
+          </div>
+          <div class="field">
+            <label for="neighborhood">Commune ou quartier</label>
+            <input id="neighborhood" name="neighborhood" type="text" placeholder="Ex. Cocody, Riviera">
+          </div>
+          <div class="field full">
+            <label for="address">Adresse ou indication de localisation</label>
+            <input id="address" name="address" type="text" placeholder="Rue, secteur ou repère à proximité">
+          </div>
+          <div class="field">
+            <label for="rent">Loyer mensuel (FCFA)</label>
+            <input id="rent" name="rent" type="number" min="0" step="1000" placeholder="250000">
+          </div>
+          <div class="field">
+            <label for="area">Surface (m²)</label>
+            <input id="area" name="area" type="number" min="0" step="0.1" placeholder="Ex. 85">
+          </div>
+          <div class="field">
+            <label for="rooms">Nombre de pièces</label>
+            <input id="rooms" name="rooms" type="number" min="0" step="1" placeholder="Ex. 3">
+          </div>
+          <div class="field">
+            <label for="availability">Disponibilité</label>
+            <select id="availability" name="availability">
+              <option value="">Choisir une disponibilité</option>
+              <option value="available">Disponible</option>
+              <option value="soon">Bientôt disponible</option>
+              <option value="occupied">Déjà occupé</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="description">Description du bien</label>
+            <textarea id="description" name="description" placeholder="Décrivez le bien, ses équipements et ses caractéristiques…"></textarea>
+          </div>
+          <div class="field full">
+            <label for="photos">Photos du bien</label>
+            <input id="photos" name="photos" type="file" accept="image/*" multiple>
+            <p class="hint">Vous pouvez sélectionner plusieurs images au format photo.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Ajouter le bien</button>
+          <a class="cancel" href="espace-proprietaire.html">Annuler</a>
+        </div>
+        <p class="form-note">Formulaire de démonstration : l’enregistrement du bien nécessite une connexion à un service de gestion.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

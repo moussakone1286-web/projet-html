@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #29323d;
+  background: #fcf8f4;
+  font-family: Arial, sans-serif;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.main-header {
+  min-height: 78px;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px max(6vw, 24px);
+  background: #fff;
+  border-bottom: 1px solid #e8ddd3;
+}
+
+.main-header > .brand { align-self: flex-start; }
+
+.welcome-marquee {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fff;
+  background: #c45300;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.brand,
+.category-logo {
+  color: #7a3d1c;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-message {
+  max-width: 360px;
+  margin: 0 10px 0 0;
+  color: #685d56;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.main-nav a,
+.category-links a {
+  padding: 9px 14px;
+  color: #685d56;
+  border-radius: 6px;
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s, background-color .2s;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"],
+.category-links a:hover {
+  color: #fff;
+  background: #c45300;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.category-header {
+  background: #f8efe7;
+  border-bottom: 1px solid #efe0d3;
+}
+
+.category-nav {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.category-logo {
+  font-size: 1rem;
+}
+
+.category-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .main-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .welcome-marquee {
+    width: 100%;
+    max-width: none;
+  }
+
+  .main-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .welcome-message {
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0 0 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .main-header {
+    padding: 14px;
+  }
+
+  .main-nav a,
+  .category-links a {
+    padding: 8px 9px;
+    font-size: .84rem;
+  }
+
+  .category-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .category-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+}

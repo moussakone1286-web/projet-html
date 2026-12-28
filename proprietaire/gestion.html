@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choisissez une action pour gérer vos biens immobiliers.">
+  <title>Gestion des biens — IMMO_IVOIRE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #29323d;
+      background: #fcf8f4;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px max(6vw, 24px);
+      border-bottom: 1px solid #e8ddd3;
+      background: #fff;
+    }
+    .brand {
+      color: #7a3d1c;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .header a:last-child { color: #c45300; font-size: .92rem; font-weight: 700; }
+    main { width: min(1000px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow {
+      color: #c45300;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0;
+      color: #63351f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 500;
+    }
+    .intro { color: #766b64; line-height: 1.6; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .action-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid #e8ddd3;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(36, 51, 44, .05);
+    }
+    .action-card h2 { margin: 0 0 8px; color: #63351f; font-size: 1.15rem; }
+    .action-card p { flex: 1; margin: 0 0 18px; color: #766b64; line-height: 1.55; }
+    .action-card a {
+      display: inline-grid;
+      min-height: 44px;
+      place-items: center;
+      padding: 10px 16px;
+      border-radius: 6px;
+      color: #fff;
+      background: #c45300;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .action-card a:hover { background: #9e4000; }
+    .section-title { margin: 38px 0 16px; color: #63351f; font-size: 1.25rem; }
+    .form-card {
+      padding: 22px;
+      border: 1px solid #e8ddd3;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(36, 51, 44, .05);
+    }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 7px; font-size: .9rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 12px;
+      border: 1px solid #d8c6b8;
+      border-radius: 6px;
+      color: #29323d;
+      background: #fff;
+      font: inherit;
+    }
+    textarea { min-height: 120px; line-height: 1.5; resize: vertical; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid #c9a45c;
+      outline-offset: 3px;
+    }
+    .notice {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-left: 3px solid #c9a45c;
+      background: #f8efe7;
+      color: #685d56;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+    .form-note { margin: 12px 0 0; color: #766b64; font-size: .85rem; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .header { padding: 14px; }
+      main { width: calc(100% - 28px); padding-top: 34px; }
+      .fields { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../principal/acceuil/appartement/appart.html">IMMO_IVOIRE</a>
+    <a href="espace-proprietaire.html">Retour à mon espace</a>
+  </header>
+  <main>
+    <span class="eyebrow">Espace propriétaire</span>
+    <h1>Que souhaitez-vous faire ?</h1>
+    <p class="intro">Choisissez une action pour gérer vos biens immobiliers.</p>
+
+    <nav class="actions" aria-label="Choisir une action de gestion">
+      <article class="action-card">
+        <h2>Rendre un bien indisponible</h2>
+        <p>Indiquez le bien qui ne doit plus apparaître comme disponible à la location.</p>
+        <a href="#indisponible">Choisir un bien</a>
+      </article>
+      <article class="action-card">
+        <h2>Ajouter un bien</h2>
+        <p>Renseignez les informations d’un nouveau logement ou local à louer.</p>
+        <a href="ajouter.html">Ajouter un bien</a>
+      </article>
+      <article class="action-card">
+        <h2>Faire une annonce</h2>
+        <p>Préparez le texte et les informations de l’annonce de votre bien.</p>
+        <a href="#annonce">Créer une annonce</a>
+      </article>
+    </nav>
+
+    <section id="indisponible" aria-labelledby="unavailable-title">
+      <h2 class="section-title" id="unavailable-title">Rendre un bien indisponible</h2>
+      <div class="form-card">
+        <div class="field">
+          <label for="property">Bien concerné</label>
+          <select id="property" name="property">
+            <option value="">Choisir un bien</option>
+            <option value="appartement-cocody">Appartement — Cocody</option>
+            <option value="magasin-marcory">Magasin — Marcory</option>
+            <option value="entrepot-yopougon">Entrepôt — Yopougon</option>
+          </select>
+        </div>
+        <p class="form-note">La modification du statut sera disponible après connexion à un service de gestion.</p>
+      </div>
+    </section>
+
+    <section id="annonce" aria-labelledby="ad-title">
+      <h2 class="section-title" id="ad-title">Préparer une annonce</h2>
+      <div class="form-card">
+        <div class="fields">
+          <div class="field">
+            <label for="ad-title-input">Titre de l’annonce</label>
+            <input id="ad-title-input" name="ad-title" type="text" placeholder="Ex. Appartement lumineux à Cocody">
+          </div>
+          <div class="field">
+            <label for="ad-rent">Loyer mensuel (FCFA)</label>
+            <input id="ad-rent" name="ad-rent" type="number" min="0" step="1000" placeholder="Ex. 250000">
+          </div>
+          <div class="field full">
+            <label for="ad-description">Description de l’annonce</label>
+            <textarea id="ad-description" name="ad-description" placeholder="Présentez le bien et ses caractéristiques…"></textarea>
+          </div>
+        </div>
+        <p class="form-note">La publication de l’annonce nécessitera une connexion à un service de gestion.</p>
+      </div>
+    </section>
+    <p class="notice">Les biens et informations affichés ici sont des exemples de présentation.</p>
+  </main>
+</body>
+</html>
